@@ -118,6 +118,13 @@ export default defineNuxtConfig({
         routes.add('/sitemap.xml')
       },
       'prerender:generate'(route) {
+        // `nuxt generate` adds 200.html, a single-page-app shell for hosts that rewrite every
+        // address to it. GitHub Pages doesn't (it serves 404.html), and the shell has no robots
+        // meta and isn't in the sitemap, so it isn't written.
+        if (route.fileName?.replace(/^\//, '') === '200.html') {
+          route.skip = true
+          return
+        }
         if (route.fileName?.endsWith('.html') && typeof route.contents === 'string') {
           // Nuxt adds idle prefetch hints for every asset a chunk references (all nine portrait
           // files, the error pages); none of them is needed before it's shown, so drop them.

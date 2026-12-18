@@ -76,6 +76,7 @@ useSeoMeta({
   ogTitle: title,
   ogDescription: description,
   ogImage: `${SITE}/og/og-main.jpg`,
+  ogImageType: 'image/jpeg',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt: ogImageAlt,

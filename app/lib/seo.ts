@@ -34,6 +34,14 @@ export function profileJsonLd(email: string, dateModified: string) {
         'https://www.malt.fr/profile/pierrebastiani',
       ],
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Epitech' },
+      // his own sites business; kensae.com's JSON-LD names him as its founder, this is the
+      // way back
+      worksFor: {
+        '@type': 'ProfessionalService',
+        name: 'Kensae',
+        url: 'https://kensae.com',
+        founder: { '@id': `${SITE}/#pierre` },
+      },
       knowsAbout: [
         'Ruby on Rails',
         'Vue',

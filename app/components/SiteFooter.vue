@@ -24,13 +24,18 @@ const year = useRuntimeConfig().public.buildDate.slice(0, 4)
     />
     <div class="wrap row">
       <p class="copy">
-        <!-- spaces between the parts, so the line's text doesn't read "BastianiMentions" -->
+        <!-- spaces between the parts, so the line's text doesn't read "BastianiMentions".
+             The last part is the maker's credit every site of the pipeline carries: Kensae,
+             Pierre's own sites business, so it leads to kensae.com -->
         <span
           >© {{ year }} <span translate="no">{{ contact.name }}</span></span
         >{{ ' '
         }}<span class="legal"
           ><NuxtLink :to="links.legal">Mentions légales</NuxtLink>{{ ' '
           }}<NuxtLink :to="links.privacy">Confidentialité</NuxtLink></span
+        >{{ ' '
+        }}<span class="maker"
+          >Site réalisé par <a :href="links.kensae" translate="no">Kensae</a></span
         >
       </p>
       <ul>
@@ -97,7 +102,8 @@ const year = useRuntimeConfig().public.buildDate.slice(0, 4)
   gap: 0.6rem 1.25rem;
 }
 /* a 44 px tall tap target around the small caps, without moving the line */
-.legal a {
+.legal a,
+.maker a {
   padding-block: 0.9rem;
   margin-block: -0.9rem;
 }

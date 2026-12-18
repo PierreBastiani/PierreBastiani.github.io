@@ -5,7 +5,7 @@ import { screenOpen } from '@/lib/halftone'
 import { ridgeFacets, ridgeLine, type RidgeOptions } from '@/lib/ridge'
 // Small illustrations for the project cards, drawn in three layers like the hero.
 // On hover or keyboard focus of the card, the layers lift apart a little (see ProjectGrid).
-export type ArtKind = 'homelab' | 'smarket' | 'gree' | 'site' | 'talk' | 'paste'
+export type ArtKind = 'homelab' | 'smarket' | 'gree' | 'site' | 'talk' | 'paste' | 'kensae'
 defineProps<{ kind: ArtKind; label: string; sub?: string }>()
 
 // The vignettes' one screened plate is the cast shadow of the three object cards: lilac dots
@@ -46,6 +46,11 @@ const term = box(296, 178, 74, 40, 10, -7, 30)
 // a # heading line and two bullets, the plugin's icon), and in front the chat bubble it pastes
 // into, holding the table that survives
 const board = box(92, 44, 118, 164, 10, -7, 44)
+
+// kensae.com: the Baou de Saint-Jeannet, its west wall lit with the one overhang of the
+// wordmark's A, the sun rising behind its eastern shoulder, and a shop at its foot (the
+// awning is the spot): sites for the trades of the coast
+const shop = box(232, 186, 96, 38, 14, -9, 34)
 
 // the site itself: the hero as a small PLM poster
 const card = (
@@ -126,6 +131,15 @@ const site = {
             <path d="M318 26 H388 V164 H318 Z M353 26 V164 M318 98 H388" class="ink-line" />
             <rect x="0" y="212" width="400" height="38" class="ground" />
             <path d="M0 212 H400" class="ink-line" />
+          </template>
+          <template v-else-if="kind === 'kensae'">
+            <rect x="0" y="0" width="400" height="250" class="sky" />
+            <rect x="0" y="118" width="400" height="34" class="sky-low" />
+            <circle cx="322" cy="90" r="30" class="halo" />
+            <circle cx="322" cy="90" r="17" class="sun" />
+            <rect x="0" y="152" width="400" height="14" class="sea" />
+            <rect x="0" y="166" width="400" height="4" class="shore" />
+            <rect x="0" y="170" width="400" height="80" class="ground" />
           </template>
           <template v-else-if="kind !== 'site'">
             <rect x="0" y="0" width="400" height="250" class="sky" />
@@ -233,6 +247,30 @@ const site = {
             <circle cx="120" cy="160" r="4" class="dark" />
             <path d="M132 160 H168" class="ink-heavy" />
           </template>
+          <template v-else-if="kind === 'kensae'">
+            <!-- the Baou: the long massif, its shadow side to the east, the lit west wall with
+                 the overhang near its top, and the lit edge of the plateau -->
+            <path
+              d="M0 176 L40 168 L62 160 L66 92 L60 86 L62 74 L84 66 L240 62 L270 70 L300 88 L340 112 L380 134 L400 142 V214 H0 Z"
+              class="face"
+            />
+            <path
+              d="M270 70 L300 88 L340 112 L380 134 L400 142 V214 H322 L298 146 L278 96 Z"
+              class="shade"
+            />
+            <path
+              d="M60 86 L62 74 L84 66 L240 62 L270 70 L246 72 L104 76 L94 96 L92 158 L62 160 L66 92 Z"
+              class="lit"
+            />
+            <path
+              d="M76 98 L74 138 M84 84 L82 112 M150 96 L146 136 M206 90 L210 124"
+              class="ink-hair"
+            />
+            <path
+              d="M0 176 L40 168 L62 160 L66 92 L60 86 L62 74 L84 66 L240 62 L270 70 L300 88 L340 112 L380 134 L400 142"
+              class="ink-line"
+            />
+          </template>
           <template v-else>
             <path :d="site.far" class="far" />
             <path :d="site.farShade" class="far-shade" />
@@ -328,6 +366,18 @@ const site = {
               class="ink-hair"
             />
             <path d="M236 116 H376 V196 H276 L258 214 V196 H236 Z" class="ink-line" />
+          </template>
+          <template v-else-if="kind === 'kensae'">
+            <!-- the shop at the foot of the rock: its shadow, walls, door, window, the awning -->
+            <path :d="shop.cast" class="cast" />
+            <path :d="shop.front" class="lit" />
+            <path :d="shop.top" class="face" />
+            <path :d="shop.side" class="shade" />
+            <path d="M246 204 h18 v20 h-18 Z" class="dark" />
+            <path d="M278 202 h38 v14 h-38 Z M297 202 v14" class="ink-hair" />
+            <path :d="shop.outline" class="ink-line" />
+            <path d="M226 186 H334 L328 198 H232 Z" class="spot" />
+            <path d="M226 186 H334 L328 198 H232 Z" class="ink-line" />
           </template>
           <template v-else>
             <path :d="site.near" class="near" />
@@ -485,6 +535,17 @@ const site = {
 .spot-lit,
 .spot-shade {
   stroke: none;
+}
+
+/* the kensae card: the low sky and the sun from the hero's tokens, like the site card */
+.kensae .sky-low {
+  fill: var(--sky-low);
+}
+.kensae .sun {
+  fill: var(--sun);
+}
+.kensae .halo {
+  fill: var(--sun-halo);
 }
 
 /* the site card: the hero's scene tokens, so it follows the theme like the hero */

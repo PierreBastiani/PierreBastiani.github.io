@@ -54,6 +54,11 @@ const { phone, phoneHref } = useContactPhone()
           />
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
+          <p v-if="item.more" class="more">
+            <a :href="item.more.href"
+              >{{ item.more.label }}<span aria-hidden="true">&nbsp;↗</span></a
+            >
+          </p>
         </li>
       </ul>
     </div>
@@ -242,6 +247,11 @@ const { phone, phoneHref } = useContactPhone()
 .item p {
   margin-top: 0.2rem;
   color: var(--muted);
+}
+.item .more {
+  margin-top: -0.35rem;
+  color: var(--ink);
+  font-weight: 500;
 }
 
 /* ---- The flood: the three steps on one porphyry sheet, edge to edge -------------------- */

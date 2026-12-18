@@ -18,6 +18,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/pierre-bastiani',
   malt: 'https://www.malt.fr/profile/pierrebastiani',
   geek: '/geek-du-quartier/',
+  kensae: 'https://kensae.com',
   source: 'https://github.com/PierreBastiani/PierreBastiani.github.io',
   home: '/',
   legal: '/mentions-legales/',
@@ -102,7 +103,7 @@ export interface Project {
   text: string
   tags: string[]
   /** which small illustration ProjectArt.vue draws for it */
-  art: 'homelab' | 'smarket' | 'gree' | 'site' | 'talk' | 'paste'
+  art: 'homelab' | 'smarket' | 'gree' | 'site' | 'talk' | 'paste' | 'kensae'
   /** four-letter catalogue code printed on the card's band */
   code: string
   /** extra links under the text, when the repo isn't the only thing to open */
@@ -110,6 +111,14 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    name: 'kensae.com',
+    href: 'https://kensae.com',
+    text: 'Mon activité de sites internet pour les professionnels de la Côte d’Azur\u00a0: je crée leur site et je l’entretiens, seul. Le site à partir de 2\u00a0000\u00a0€\u00a0HT, l’entretien à 50\u00a0€\u00a0HT par mois.',
+    tags: ['Nuxt', 'Vue', 'GitHub Pages'],
+    art: 'kensae',
+    code: 'KNSE',
+  },
   {
     name: 'slack-paste',
     href: 'https://github.com/PierreBastiani/slack-paste',
@@ -234,11 +243,12 @@ export const localOffer = {
     },
     {
       title: 'Un site qui s’affiche',
-      text: 'Simple, rapide, et vous le modifiez vous-même.',
+      text: 'Simple, rapide, et je le mets à jour pour vous.',
       visual: 'site',
       code: 'Site',
       before: 'Illisible sur un téléphone',
       after: 'Clair, avec un bouton pour appeler',
+      more: { label: 'Les tarifs et le déroulé sur kensae.com', href: 'https://kensae.com' },
     },
     {
       title: 'Fini les ressaisies',
@@ -263,6 +273,8 @@ export const localOffer = {
     code: string // the plate's catalogue code, in its band
     before: string
     after: string
+    /** a link under the text, to where that service is offered in full */
+    more?: { label: string; href: string }
   }[],
   steps: [
     { title: '20\u00a0min ensemble', text: 'Vous me montrez ce qui vous prend du temps.' },
@@ -270,7 +282,7 @@ export const localOffer = {
     { title: 'Vous gardez tout', text: 'Les outils sont à vous, je vous montre.' },
   ],
   offer:
-    'Je lance cette activité et je veux d’abord vérifier que je peux vraiment être utile aux commerces d’ici. Pour les 3\u00a0premiers\u00a0: une demi-journée offerte. Vous me dites franchement si ça vous a servi.',
+    'Je lance cette activité et je veux d’abord vérifier que je peux vraiment être utile aux commerces d’ici. Pour les 3\u00a0premiers\u00a0: une demi-journée offerte, hors création de site. Vous me dites franchement si ça vous a servi.',
   how: 'Comment ça se passe',
   me: {
     line: 'J’habite à Saint-Paul-de-Vence et je suis développeur depuis 2020.',
@@ -285,7 +297,7 @@ export const localOffer = {
     items: [
       {
         q: 'La première demi-journée est vraiment offerte\u00a0?',
-        a: 'Oui, pour les 3\u00a0premiers commerces. Ensuite, vous me dites franchement si ça vous a servi.',
+        a: 'Oui, pour les 3\u00a0premiers commerces, hors création de site. Ensuite, vous me dites franchement si ça vous a servi.',
       },
       {
         q: 'Faut-il s’y connaître en informatique\u00a0?',
@@ -328,7 +340,7 @@ export const sections = {
   projects: {
     label: 'Projets perso',
     title: 'Ce que je construis le week-end.',
-    quiet: 'Le code est public sur GitHub',
+    quiet: 'Presque tout le code est public sur GitHub',
   },
   contact: {
     label: 'Contact',
